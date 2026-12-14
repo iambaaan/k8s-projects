@@ -1,7 +1,21 @@
-# create vp
+# create pv
 
 
 
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mysql-pv
+spec:
+  capacity:
+    storage: 250Mi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /mnt/data
+    type: DirectoryOrCreate
 
 # create pvc 
 
@@ -14,4 +28,4 @@
 
 
 
-# create 
+# create NodePort 
