@@ -57,6 +57,10 @@ spec:
       labels:
         app: mysql
     spec:
+      volumes:
+        - name: mysql-pod-volume
+          persistentVolumeClaim:
+            claimName: mysql-pv-claim
       containers:
       - name: mysql
         image: mysql:latest
@@ -84,7 +88,9 @@ spec:
               secretKeyRef:
                 name: mysql-user-pass
                 key: password
-
+          volumeMount:
+            mountPath: "/var/lib/mysql"
+            - name: volume
 ---
 # create nodeport 
 
